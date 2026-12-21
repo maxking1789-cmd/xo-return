@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d22">
+<title>ارجع للعبة XO</title>
+<style>
+  :root{
+    --navy-1:#04081a;
+    --navy-2:#0a1230;
+    --navy-3:#101c45;
+    --ice:#bfe9ff;
+    --neon:#3fa9ff;
+    --neon-2:#7fdcff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Droid Arabic Kufi",Arial,sans-serif;
+    color:#eaf4ff;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #16306b 0%, rgba(22,48,107,0) 60%),
+      radial-gradient(90% 60% at 50% 110%, #0d2350 0%, rgba(13,35,80,0) 65%),
+      linear-gradient(180deg,var(--navy-1) 0%,var(--navy-2) 55%,var(--navy-3) 100%);
+    background-attachment:fixed;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 20px calc(28px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* نجوم ثلج خفيفة مرسومة بالكامل بالـCSS */
+  .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .snow i{
+    position:absolute;top:-8vh;display:block;border-radius:50%;
+    background:#dff3ff;opacity:.55;
+    animation:fall linear infinite;
+  }
+  .snow i:nth-child(1){right:8%;width:4px;height:4px;animation-duration:14s;animation-delay:-2s}
+  .snow i:nth-child(2){right:22%;width:2px;height:2px;animation-duration:18s;animation-delay:-9s;opacity:.4}
+  .snow i:nth-child(3){right:37%;width:5px;height:5px;animation-duration:16s;animation-delay:-5s;opacity:.35}
+  .snow i:nth-child(4){right:52%;width:3px;height:3px;animation-duration:20s;animation-delay:-12s}
+  .snow i:nth-child(5){right:66%;width:2px;height:2px;animation-duration:13s;animation-delay:-1s;opacity:.45}
+  .snow i:nth-child(6){right:79%;width:4px;height:4px;animation-duration:17s;animation-delay:-7s;opacity:.3}
+  .snow i:nth-child(7){right:91%;width:3px;height:3px;animation-duration:15s;animation-delay:-11s}
+  .snow i:nth-child(8){right:45%;width:2px;height:2px;animation-duration:22s;animation-delay:-16s;opacity:.4}
+  @keyframes fall{
+    0%{transform:translateY(0) translateX(0)}
+    50%{transform:translateY(55vh) translateX(-10px)}
+    100%{transform:translateY(112vh) translateX(6px)}
+  }
+
+  .card{
+    position:relative;z-index:1;
+    width:100%;max-width:420px;
+    text-align:center;
+    padding:34px 22px 26px;
+    border-radius:26px;
+    background:linear-gradient(180deg, rgba(20,36,82,.85) 0%, rgba(9,18,46,.9) 100%);
+    border:1px solid rgba(127,220,255,.22);
+    box-shadow:
+      0 18px 50px rgba(0,0,0,.55),
+      0 0 0 1px rgba(63,169,255,.06) inset,
+      0 0 34px rgba(63,169,255,.16);
+    backdrop-filter:blur(2px);
+  }
+  .logo{
+    width:76px;height:76px;margin:0 auto 18px;
+    border-radius:22px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;letter-spacing:1px;
+    color:#eaf7ff;
+    background:linear-gradient(160deg,#1d3a80 0%,#0b1c48 100%);
+    border:1px solid rgba(127,220,255,.4);
+    box-shadow:0 0 22px rgba(63,169,255,.45),0 8px 18px rgba(0,0,0,.4) inset;
+    text-shadow:0 0 12px rgba(127,220,255,.9);
+  }
+  h1{
+    margin:0 0 12px;
+    font-size:21px;line-height:1.6;font-weight:700;
+    color:#f2f9ff;
+  }
+  p.sub{
+    margin:0 0 26px;
+    font-size:15px;line-height:1.8;color:var(--ice);
+    opacity:.9;
+  }
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;
+    min-height:64px;
+    padding:18px 20px;
+    border-radius:20px;
+    font-size:21px;font-weight:800;
+    color:#04122c;
+    text-decoration:none;
+    background:linear-gradient(180deg,var(--neon-2) 0%,var(--neon) 100%);
+    border:1px solid rgba(191,233,255,.7);
+    box-shadow:0 10px 26px rgba(63,169,255,.42),0 0 0 4px rgba(63,169,255,.12);
+    transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  .btn:active{
+    transform:scale(.97);
+    filter:brightness(1.06);
+    box-shadow:0 6px 16px rgba(63,169,255,.35),0 0 0 4px rgba(63,169,255,.18);
+  }
+  .note{
+    margin:20px auto 0;
+    max-width:330px;
+    font-size:13px;line-height:1.9;
+    color:#9fc2e6;
+    opacity:.85;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .snow i{animation:none;display:none}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main class="card">
+  <div class="logo" aria-hidden="true">XO</div>
+  <h1>شكراً! ارجع للعبة واقبض نقاطك.</h1>
+  <p class="sub">دوس على الزرار وهنرجّعك جوه اللعبة على طول.</p>
+
+  <a class="btn" href="intent://open/#Intent;scheme=xo;action=android.intent.action.VIEW;package=com.maxking1789.xo;S.browser_fallback_url=https%3A%2F%2Fmaxking1789-cmd.github.io%2Fxo-return%2F;end" rel="nofollow"><span>افتح XO</span></a>
+
+  <p class="note">لو الزرار مفتحش حاجة، يبقى لعبة XO مش مسطّبة على الموبايل. سطّبها الأول، وبعد كده افتح الصفحة دي تاني.</p>
+</main>
+</body>
+</html>
